@@ -221,7 +221,9 @@ run_fresh() {
 
 # A follow-up on an existing thread. The resume form takes no `--sandbox` and no `-C`, so the
 # sandbox travels as a config override (never inherited from the thread or the user's config) and
-# the working directory is set by cd'ing to the git toplevel first.
+# the process cd's to the git toplevel first. Since codex-cli 0.172.0 the thread keeps the working
+# directory and workspace roots it was saved with, which a fresh run set to that same toplevel with
+# `-C`; the `-c sandbox_mode` override still counts as an explicit choice and wins over the saved one.
 #
 # `--strict-config` is what makes that override load-bearing: without it Codex ignores a key it does
 # not know, so the day `sandbox_mode` is renamed a read-only follow-up would silently inherit the
