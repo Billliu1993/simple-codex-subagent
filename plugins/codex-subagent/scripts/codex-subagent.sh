@@ -4,7 +4,11 @@
 #
 # By design this script offers no bypass and no full access option, and has no code path that
 # could add one: every run is sandboxed by Codex as read-only or workspace-write, and the sandbox
-# is chosen here, never inherited from a thread or from the user's Codex config.
+# is chosen here, never inherited from a thread or from the user's Codex config. The approval
+# policy is pinned to `never` the same way: since codex-cli 0.174.0 `codex exec` honors the user's
+# configured approvals and a resumed thread's saved ones, and an automatic reviewer approving an
+# escalation would run a command outside the sandbox chosen here. With `never`, an escalation
+# request is refused and the command stays sandboxed.
 #
 # Usage:
 #   codex-subagent.sh run    --model <m> --effort <e> [--read-only] [--resume <thread-id>]
@@ -210,6 +214,7 @@ run_fresh() {
     --sandbox "$sandbox" \
     -m "$model" \
     -c "model_reasoning_effort=\"$effort\"" \
+    -c 'approval_policy="never"' \
     -c 'web_search="live"' \
     -c 'sandbox_workspace_write.network_access=true' \
     -C "$git_toplevel" \
@@ -242,6 +247,7 @@ run_resume() {
     --strict-config \
     -m "$model" \
     -c "model_reasoning_effort=\"$effort\"" \
+    -c 'approval_policy="never"' \
     -c "sandbox_mode=\"$sandbox\"" \
     -c 'web_search="live"' \
     -c 'sandbox_workspace_write.network_access=true' \
@@ -368,6 +374,7 @@ run_review() {
     --strict-config \
     -m "$model" \
     -c "model_reasoning_effort=\"$effort\"" \
+    -c 'approval_policy="never"' \
     -c 'sandbox_mode="read-only"' \
     -c 'web_search="live"' \
     --json \

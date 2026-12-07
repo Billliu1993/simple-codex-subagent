@@ -255,6 +255,8 @@ case_run_overrides() {
   t2_assert_argv_pair -c 'model_reasoning_effort="high"'
   t2_assert_argv_pair -c 'web_search="live"'
   t2_assert_argv_pair -c 'sandbox_workspace_write.network_access=true'
+  # codex exec honors the user's configured approvals since 0.174.0; never keeps escalations refused.
+  t2_assert_argv_pair -c 'approval_policy="never"'
   assert_eq '-' "$(tail -n1 "$argv_file")" "last argument is - so the prompt comes from stdin"
 }
 
@@ -707,6 +709,7 @@ case_review_pins_read_only_sandbox() {
   t5_review "$case_dir/focus" --uncommitted
   recorded=$(cat "$t5_run_dir/argv")
   t2_assert_argv_pair -c 'sandbox_mode="read-only"'
+  t2_assert_argv_pair -c 'approval_policy="never"'
   assert_argv_has --strict-config
   assert_contains "$recorded" 'sandbox_mode="read-only"' "run dir argv records the read-only sandbox"
   # It searches the live web like every other run.
@@ -843,6 +846,8 @@ case_resume_argv() {
   t4_assert_pair "$argv_file" -m test-model
   t4_assert_pair "$argv_file" -c 'model_reasoning_effort="high"'
   t4_assert_pair "$argv_file" -c 'web_search="live"'
+  # A resumed thread inherits its saved approval policy and reviewer unless this overrides them.
+  t4_assert_pair "$argv_file" -c 'approval_policy="never"'
   t4_assert_has_line "$argv_file" --json "resume argv has --json"
   t4_assert_pair "$argv_file" -o "$t4_run_dir/final-message.md"
   assert_eq '-' "$(tail -n1 "$argv_file")" "last argument is - so the prompt comes from stdin"

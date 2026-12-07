@@ -2,11 +2,11 @@
 
 A Claude Code plugin that hands one scoped task to the locally installed OpenAI Codex CLI and reads back its final message. Claude plans and verifies; Codex works.
 
-The whole plugin is two skills and one shell wrapper: a delegating skill that hands the work over, a setup skill that writes a repo's delegation rules, and the wrapper that runs Codex. Every run goes through `codex exec` — the supported non-interactive interface — and every run is sandboxed by Codex as `read-only` or `workspace-write`. The wrapper offers no bypass and no full-access option, and has no code path that could add one.
+The whole plugin is two skills and one shell wrapper: a delegating skill that hands the work over, a setup skill that writes a repo's delegation rules, and the wrapper that runs Codex. Every run goes through `codex exec` — the supported non-interactive interface — and every run is sandboxed by Codex as `read-only` or `workspace-write`. The wrapper offers no bypass and no full-access option, and has no code path that could add one. Every run also pins `approval_policy="never"`: since codex-cli 0.174.0 `codex exec` honors your configured approvals and a resumed thread's saved ones, and an automatic reviewer approving an escalation would run a command outside the sandbox the wrapper chose. With `never`, Codex refuses the escalation and the command stays sandboxed.
 
 ## What it needs
 
-- The Codex CLI on `PATH`, signed in. Verified against codex-cli 0.172.0.
+- The Codex CLI on `PATH`, signed in. Verified against codex-cli 0.174.0.
 - `git`. Codex refuses to run outside a repository, and so does the wrapper.
 - Bash and coreutils.
 
