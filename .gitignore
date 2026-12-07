@@ -3,3 +3,11 @@
 *.swp
 *~
 .claude/settings.local.json
+
+# Personal skills from mattpocock/skills, installed locally with `npx skills add mattpocock/skills`.
+# Only the repo-maintenance skill and skills-lock.json (the list of picks) are tracked.
+.agents/skills/
+.claude/skills/*
+!.claude/skills/check-codex-updates/
+docs/agents/
+CLAUDE.local.md
