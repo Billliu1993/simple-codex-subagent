@@ -13,6 +13,8 @@ Install once at user scope:
 
 Layout: `plugins/codex-subagent/` is the whole shipped plugin; `tests/` holds the Bash test suite and its fake `codex`; `snapshots/` holds Codex CLI help output per version; and `.claude/skills/check-codex-updates/` is a maintainer-only skill that checks a new Codex release against those snapshots. Only the plugin subdirectory is installed.
 
+The maintainer's own agent setup, with pinned skills and personal instructions, is in [docs/maintenance.md](docs/maintenance.md). Contributors don't need it.
+
 ## Versioning and releases
 
 The plugin's version is the only release marker; there are no git tags. Two files carry it and must stay identical: `plugins/codex-subagent/.claude-plugin/plugin.json` (`version`) and the plugin entry in `.claude-plugin/marketplace.json`. On `/plugin update` Claude Code reads the plugin manifest's version first and the marketplace entry's only as a fallback; a stale manifest wins silently, so a bump that touches only the marketplace file ships nothing.
