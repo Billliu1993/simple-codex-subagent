@@ -1,0 +1,4 @@
+# Gitignored files Claude Code copies into the worktrees it creates.
+# Worktrees made with `git worktree add` get links instead, from scripts/link-worktree.sh.
+CLAUDE.local.md
+.claude/skills/*
