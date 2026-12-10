@@ -17,7 +17,16 @@ The maintainer's coding-agent setup is a personal skills plugin installed at use
 
 3. Start Claude Code and run `/memory`. Check that it lists `CLAUDE.md` and `CLAUDE.local.md`.
 
-Worktrees that Claude Code creates get a copy of `CLAUDE.local.md`, because [.worktreeinclude](../.worktreeinclude) lists it. A copy doesn't change when you edit the main checkout's file. Claude Code reads `.claude/settings.local.json` from the main checkout, so that file needs no copy.
+How a worktree gets `CLAUDE.local.md` depends on where the worktree is:
+
+- In a worktree under `.claude/worktrees/`, Claude Code loads the main checkout's `CLAUDE.local.md`, because the main checkout is a parent folder. Don't copy the file into these worktrees with `.worktreeinclude`. A copy loads a second time and keeps its old text after you edit the main checkout's file.
+- In a worktree outside `.claude/worktrees/`, such as one from `git worktree add ../<name>`, run this command in the worktree root to link the file:
+
+  ```sh
+  ln -s "$(dirname "$(git rev-parse --path-format=absolute --git-common-dir)")/CLAUDE.local.md" .
+  ```
+
+Claude Code reads `.claude/settings.local.json` from the main checkout, so worktrees need no copy of that file.
 
 ## Check a Codex release
 
