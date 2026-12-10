@@ -8,12 +8,6 @@
 # Local scratch notes, specs, and tickets
 .scratch/
 
-# Agent skills: restored from skills-lock.json with `npx skills install -a claude-code`.
-# check-codex-updates is the repo's own maintenance skill, so it stays tracked.
-.agents/skills/
-.claude/skills/*
-!.claude/skills/check-codex-updates/
-
 # Claude Code per-user settings and instructions
 .claude/settings.local.json
 CLAUDE.local.md

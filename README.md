@@ -13,7 +13,7 @@ Install once at user scope:
 
 Layout: `plugins/codex-subagent/` is the whole shipped plugin; `tests/` holds the Bash test suite and its fake `codex`; `snapshots/` holds Codex CLI help output per version; and `.claude/skills/check-codex-updates/` is a maintainer-only skill that checks a new Codex release against those snapshots. Only the plugin subdirectory is installed.
 
-The maintainer's own agent setup, with pinned skills and personal instructions, is in [docs/maintenance.md](docs/maintenance.md). Contributors don't need it.
+The maintainer's own agent setup is in [docs/maintenance.md](docs/maintenance.md). Contributors don't need it.
 
 ## Versioning and releases
 
